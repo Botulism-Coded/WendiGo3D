@@ -22,8 +22,11 @@ public class PlantingPot : Interactable
         {
             if (isPlanted) return "";
 
-            if (cherryCostNotPaid())
-                return $"Requires {plantCost} cherries";
+            if (PlayerStats.Instance == null)
+                return ""; // stats missing — show nothing rather than lie
+
+                if (cherryCostNotPaid())
+                    return $"Requires {plantCost} cherries";
 
             return $"Plant Tree ({plantCost})";
         }
@@ -44,14 +47,22 @@ public class PlantingPot : Interactable
     {
         if (isPlanted) return;
 
+        var stats = PlayerStats.Instance;
+        if (stats == null)
+        {
+            Debug.LogError($"PlantingPot on {name}: PlayerStats.Instance is null! "
+            + "Is there a GameObject with PlayerStats in the scene?");
+            return;
+        }
+
         if (cherryCostNotPaid())
         {
-            if (SoundManager.Instance != null)
+            if (SoundManager.Instance != null && rejectSound != null)
                 SoundManager.Instance.PlaySFX(rejectSound, transform.position, sfxVolume);
             return;
         }
 
-        PlayerStats.Instance.cherries -= plantCost;
+        stats.cherries -= plantCost;
         isPlanted = true;
 
         targetTree.gameObject.SetActive(true);
@@ -63,8 +74,9 @@ public class PlantingPot : Interactable
 
     bool cherryCostNotPaid()
     {
-        return plantCost > 0 && PlayerStats.Instance != null &&
-        PlayerStats.Instance.cherries < plantCost;
+        var stats = PlayerStats.Instance;
+
+        return stats != null && plantCost > 0 && stats.cherries < plantCost;
     }
 
     void OnDrawGizmosSelected()

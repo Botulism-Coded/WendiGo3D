@@ -3,6 +3,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+/// <summary>
+/// Skill tree UI — boots hidden, TAB toggles open/close, ESC closes.
+///
+/// CURSOR: unlocks the cursor when opened (so UI clicks work), re-locks on close.
+/// ESC SHARING: PauseMenu also listens for Esc. We stamp EscHandledFrame so only
+/// one of the two acts per frame, and we bail if the pause menu is open.
+/// </summary>
 [ExecuteAlways]
 public class SkillUI : MonoBehaviour
 {
@@ -45,7 +52,7 @@ public class SkillUI : MonoBehaviour
         if (Application.isPlaying)
         {
             Instance = this;
-            IsOpen = false;        // ALWAYS boot hidden, regardless of statics
+            IsOpen = false;        // ALWAYS boot hidden
             Rebuild();
             Close();
         }
@@ -58,8 +65,6 @@ public class SkillUI : MonoBehaviour
     #if UNITY_EDITOR
     void OnValidate()
     {
-        // Skip during play — the runtime rebuild in Awake already happened,
-        // and a second rebuild here is what was resurrecting the panel.
         if (Application.isPlaying) return;
 
         UnityEditor.EditorApplication.delayCall += () =>
@@ -137,8 +142,7 @@ public class SkillUI : MonoBehaviour
             rows[kvp.Key] = new SkillRow { button = btn, label = label };
         }
 
-        // ---- THE FIX: apply current state after every rebuild ----
-        // Runtime: hidden unless IsOpen. Editor: visible so you can tweak it.
+        // ---- Apply current state after rebuild ----
         panel.SetActive(Application.isPlaying ? IsOpen : true);
 
         Refresh();
@@ -193,12 +197,41 @@ public class SkillUI : MonoBehaviour
 
         if (kb.tabKey.wasPressedThisFrame)
         {
+            // Don't stack menus — if the pause menu is up, ignore Tab.
+            if (PauseMenu.IsOpen) return;
+
             if (IsOpen) Close();
             else Open();
         }
-        if (IsOpen && kb.escapeKey.wasPressedThisFrame) Close();
+
+        if (IsOpen && kb.escapeKey.wasPressedThisFrame)
+        {
+            // Claim Esc for this frame so PauseMenu doesn't also react.
+            PauseMenu.EscHandledFrame = Time.frameCount;
+            Close();
+        }
     }
 
-    void Open()  { IsOpen = true; panel.SetActive(true);  Refresh(); }
-    void Close() { IsOpen = false; panel.SetActive(false); }
+    /// <summary>Opens the skill tree — unlocks cursor so UI clicks work.</summary>
+    void Open()
+    {
+        IsOpen = true;
+        panel.SetActive(true);
+        Refresh();
+
+        // --- CURSOR FIX: unlock for UI interaction ---
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    /// <summary>Closes the skill tree — re-locks cursor for first-person control.</summary>
+    void Close()
+    {
+        IsOpen = false;
+        panel.SetActive(false);
+
+        // --- CURSOR FIX: re-lock for FPS ---
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
 }

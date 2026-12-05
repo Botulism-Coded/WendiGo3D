@@ -45,7 +45,7 @@ public class CherryTree : MonoBehaviour
     public AudioClip landSound;
     [Range(0f, 1f)] public float sfxVolume = 0.7f;
 
-    // ---------- runtime ----------
+    // runtime
     class Cherry
     {
         public GameObject obj;
@@ -117,7 +117,7 @@ public class CherryTree : MonoBehaviour
         }
     }
 
-    // ================= GROWTH OF THE TREE ITSELF =================
+    // GROWTH OF THE TREE
 
     void GrowTree()
     {
@@ -152,7 +152,7 @@ public class CherryTree : MonoBehaviour
         transform.localScale = baseScale * startSize;
     }
 
-    // ================= BUDDING =================
+    // BUDDING
 
     void SpawnBud()
     {
@@ -196,7 +196,7 @@ public class CherryTree : MonoBehaviour
         return free[Random.Range(0, free.Count)];
     }
 
-    // ================= CHERRY GROWTH =================
+    //  CHERRY GROWTH
 
     void UpdateGrowing(Cherry c)
     {
@@ -225,7 +225,7 @@ public class CherryTree : MonoBehaviour
         c.fallSpeed = 0f;
     }
 
-    // ================= FALLING =================
+    //  FALLING
 
     void UpdateFalling(Cherry c, int index)
     {
@@ -279,7 +279,7 @@ public class CherryTree : MonoBehaviour
                                           sfxVolume * 0.6f);
     }
 
-    // ================= HELPERS =================
+    // HELPERS
 
     void AutoFindAnchors()
     {

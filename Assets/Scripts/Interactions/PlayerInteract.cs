@@ -17,8 +17,8 @@ public class PlayerInteract : MonoBehaviour
         controls.Player.Interact.performed += ctx => TryInteract();
     }
 
-    void OnEnable()  => controls.Enable();
-    void OnDisable() => controls.Disable();
+    void OnEnable()  { if (controls != null) controls.Enable(); }
+    void OnDisable() { if (controls != null) controls.Disable(); }
 
     void TryInteract()
     {

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 public enum SkillId
 {
-    Jump,           // basic jump
     Sprint,         // the shift-to-run from our movement plan
     DoubleJump      // future upgrade
 }
@@ -14,7 +13,6 @@ public static class SkillCatalog
     public static readonly Dictionary<SkillId, (int cost, string name, string desc)> All =
     new Dictionary<SkillId, (int cost, string name, string desc)>
     {
-        { SkillId.Jump,        (5,  "Strong Legs", "Learn to jump. Without this, platforms are just decoration.") },
         { SkillId.Sprint,      (10, "Runner",      "Hold Left Shift to sprint.") },
         { SkillId.DoubleJump,  (25, "Airborne",    "Jump again while mid-air.") },
     };
@@ -57,8 +55,9 @@ public class SkillManager : MonoBehaviour
 
     private void LoadAll()
     {
-        // Clean up the retired Interact key so it can't linger in saves
+        // Clean up retired keys so they can't linger in saves
         PlayerPrefs.DeleteKey("skill_Interact");
+        PlayerPrefs.DeleteKey("skill_Jump");   // jump is free now — Strong Legs retired
 
         foreach (SkillId id in System.Enum.GetValues(typeof(SkillId)))
             if (PlayerPrefs.GetInt("skill_" + id, 0) == 1)

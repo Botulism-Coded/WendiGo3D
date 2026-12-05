@@ -24,6 +24,14 @@ public class Icicle : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        // HIT A ZOMBIE? Deal damage, then behave like a normal landing
+        var zombie = collision.gameObject.GetComponentInParent<ZombieNPC>();
+        if (zombie != null)
+        {
+            zombie.TakeDamage(10f);
+            Debug.Log($"{name} struck {collision.gameObject.name}!");
+        }
+
         // Only topple once (when first hitting ground, not every bounce)
         if (hasLanded) return;
 

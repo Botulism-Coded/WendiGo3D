@@ -12,7 +12,7 @@ public class Elevator : MonoBehaviour
     public float pauseAtTop = 2f;
     public bool startAtBottom = true;
 
-    private Vector3 bottomPos;   // captured from where YOU placed it
+    private Vector3 bottomPos;   // captured from where first placed
     private Vector3 topPos;
     private Vector3 currentTarget;
     private bool movingUp;

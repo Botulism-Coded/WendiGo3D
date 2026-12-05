@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CherryPickup : MonoBehaviour
 {
-    public int energyAmount = 1;
+    public int cherryAmount = 1;
     public float bobSpeed = 2f;
     public float bobHeight = 0.15f;
 
@@ -64,7 +64,7 @@ public class CherryPickup : MonoBehaviour
             SoundManager.Instance.PlaySFX(chimeSound, transform.position, 0.9f);
 
         if (PlayerStats.Instance != null)
-            PlayerStats.Instance.AddCherry(energyAmount);
+            PlayerStats.Instance.AddCherry(cherryAmount);
 
         Destroy(gameObject);
     }
