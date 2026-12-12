@@ -25,7 +25,6 @@ public class DeathScreen : MonoBehaviour
     [Header("Texts")]
     public string titleText = "YOU DIED";
     public string respawnLabel = "Respawn";
-    public string hintLost = "Your cherries remain — the Courier remembers you.";
 
     [Header("Colors")]
     public Color veilColor   = new Color(0f, 0f, 0f, 0.82f);
@@ -203,12 +202,6 @@ public class DeathScreen : MonoBehaviour
         causeLabel = MakeText(stack.transform, "", bodyFontSize, textColor,
                               FontStyles.Italic, bodyFontSize * 1.4f);
         causeLabel.alignment = TextAlignmentOptions.Center;
-
-        // ---- Flavor ----
-        var flavor = MakeText(stack.transform, hintLost, bodyFontSize * 0.85f,
-                              new Color(0.55f, 0.56f, 0.6f), FontStyles.Normal,
-                              bodyFontSize * 1.2f);
-        flavor.alignment = TextAlignmentOptions.Center;
 
         // ---- Respawn button ----
         var btnGo = new GameObject("RespawnButton", typeof(RectTransform));
